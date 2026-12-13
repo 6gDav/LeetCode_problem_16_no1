@@ -1,4 +1,4 @@
-use std::{collections::HashMap, print, todo, vec};
+use std;
 
 pub struct Solution;
 
@@ -6,7 +6,7 @@ impl Solution {
     pub fn three_sum_closest(mut nums: Vec<i32>, target: i32) -> i32 {
         nums.sort();
 
-        let mut best: i32 = 0;
+        let mut best: i32 = nums[0] + nums[1] + nums[2];
 
         for i in 0..nums.len() {
             let mut left_iter: usize = i + 1;
@@ -18,12 +18,16 @@ impl Solution {
                 if (sum - target).abs() < (best - target).abs() {
                     best = sum;
                 }
-
-                left_iter += 1;
-                right_iter -= 1;
+                if sum < target {
+                    left_iter += 1; 
+                } else if sum > target {
+                    right_iter -= 1; 
+                } else {
+                    return sum; 
+                }
             }
         }
 
-        best 
+        best
     }
 }

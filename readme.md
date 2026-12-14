@@ -40,5 +40,3 @@ Hardware: *Apple Mac Mini M4*
 * **Execution Time**: *1.173625ms*
 * **Memory Delta**: *0 bytes*
 * **Current Memory**: *1556480 bytes*
-
-## ❗️LeetCode dont't accept this solution ❗️

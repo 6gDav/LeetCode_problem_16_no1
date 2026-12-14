@@ -1,11 +1,51 @@
 mod solution;
-use std::{println, vec};
+use memory_stats::memory_stats;
+use std::{println, time::Instant, vec};
+mod unit_tests;
 
 use solution::Solution as sol;
 
 fn main() {
-    let nums: Vec<i32> = vec![0,0,0];
-    let target: i32 = 1;
-    let res: i32 = sol::three_sum_closest(nums, target);
-    println!("{}", res)
+    println!("=== Benchmarking ===");
+
+    // --- Small Input Test ---
+    println!("[Small Input Test]");
+    let s: Vec<i32> = vec![-1,2,1,-4];
+
+    let usage_before = memory_stats().unwrap();
+    let start_time = Instant::now();
+
+    let _ = sol::three_sum_closest(s, 1);
+
+    let duration = start_time.elapsed();
+    let usage_after = memory_stats().unwrap();
+
+    let mem_used = usage_after
+        .physical_mem
+        .saturating_sub(usage_before.physical_mem);
+
+    println!("Execution Time: {:?}", duration);
+    println!("Memory Delta:   {} bytes", mem_used);
+    println!("Current Memory: {} bytes", usage_after.physical_mem);
+
+    // --- Stress Test (Large Input) ---
+    println!("\n[Stress Test - 1000]");
+
+    let s: Vec<i32> = vec![5; 1000];
+
+    let usage_before_stress = memory_stats().unwrap();
+    let start_time_stress = Instant::now();
+
+    let _ = sol::three_sum_closest(s, 2);
+
+    let duration_stress = start_time_stress.elapsed();
+    let usage_after_stress = memory_stats().unwrap();
+
+    let mem_used_stress = usage_after_stress
+        .physical_mem
+        .saturating_sub(usage_before_stress.physical_mem);
+
+    println!("Execution Time: {:?}", duration_stress);
+    println!("Memory Delta:   {} bytes", mem_used_stress);
+    println!("Current Memory: {} bytes", usage_after_stress.physical_mem);
 }

@@ -1,5 +1,3 @@
-use std;
-
 pub struct Solution;
 
 impl Solution {
@@ -13,17 +11,17 @@ impl Solution {
             let mut right_iter: usize = nums.len() - 1;
 
             while left_iter < right_iter {
-                let mut sum = nums[i] + nums[left_iter] + nums[right_iter];
+                let sum = nums[i] + nums[left_iter] + nums[right_iter];
 
                 if (sum - target).abs() < (best - target).abs() {
                     best = sum;
                 }
                 if sum < target {
-                    left_iter += 1; 
+                    left_iter += 1;
                 } else if sum > target {
-                    right_iter -= 1; 
+                    right_iter -= 1;
                 } else {
-                    return sum; 
+                    return sum;
                 }
             }
         }
